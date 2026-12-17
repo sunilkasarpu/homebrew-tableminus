@@ -4,19 +4,17 @@ cask "tableminus" do
 
   url "https://github.com/sunilkasarpu/homebrew-tableminus/releases/download/v#{version}/TableMinus-#{version}.zip"
   name "TableMinus"
-  desc "Native macOS database client"
+  desc "Database client for PostgreSQL, MySQL, SQLite, Redis, MongoDB and more"
   homepage "https://github.com/sunilkasarpu/homebrew-tableminus"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :sequoia"
+  depends_on macos: :sequoia
 
   app "TableMinus.app"
 
   # Not notarized: clear the quarantine flag so Gatekeeper doesn't block first launch.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/TableMinus.app"],
-                   sudo: false
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/TableMinus.app"]
   end
 
   zap trash: [
